@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식 서사 브리핑 · 2026-11-30</title>
+<style>
+  :root {
+    --ground: #eef0f4; --card: #ffffff; --card-2: #f8f9fb;
+    --ink: #1b2027; --ink-soft: #5c6570; --ink-faint: #8b929c;
+    --line: #e4e7ec; --line-strong: #d3d8df;
+    --up: #d5342c; --down: #1f6fd6;
+    --accent: #b07a12; --accent-soft: #f4ead2;
+    --geo: #4a6b3a; --geo-soft: #eaf0e4;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    --kr: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+          "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1116; --card: #171b21; --card-2: #1e232b;
+      --ink: #e7ebef; --ink-soft: #a3abb5; --ink-faint: #6c7580;
+      --line: #262c34; --line-strong: #333b45;
+      --up: #ff6a5f; --down: #5fa0f5; --accent: #e2b45a; --accent-soft: #332c17;
+      --geo: #9dbb84; --geo-soft: #1e2a18;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0e1116; --card: #171b21; --card-2: #1e232b;
+    --ink: #e7ebef; --ink-soft: #a3abb5; --ink-faint: #6c7580;
+    --line: #262c34; --line-strong: #333b45;
+    --up: #ff6a5f; --down: #5fa0f5; --accent: #e2b45a; --accent-soft: #332c17;
+    --geo: #9dbb84; --geo-soft: #1e2a18;
+  }
+  :root[data-theme="light"] {
+    --ground: #eef0f4; --card: #ffffff; --card-2: #f8f9fb;
+    --ink: #1b2027; --ink-soft: #5c6570; --ink-faint: #8b929c;
+    --line: #e4e7ec; --line-strong: #d3d8df;
+    --up: #d5342c; --down: #1f6fd6; --accent: #b07a12; --accent-soft: #f4ead2;
+    --geo: #4a6b3a; --geo-soft: #eaf0e4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--kr); line-height: 1.55;
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  .page-head { text-align: center; margin-bottom: 26px; }
+  .page-head h1 { font-size: 15px; font-weight: 600; letter-spacing: .14em;
+    color: var(--ink-soft); margin: 0 0 6px; text-transform: uppercase; }
+  .page-head p { margin: 0; font-size: 13px; color: var(--ink-faint); }
+  .card { background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 24px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 30px -18px rgba(0,0,0,.25);
+    display: flex; flex-direction: column; gap: 16px; margin-bottom: 34px; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .session { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .date { font-size: 12.5px; color: var(--ink-faint); }
+  .hero { background: var(--accent-soft); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 13px 15px; display: flex; flex-direction: column; gap: 7px; }
+  .hero .txt { font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+  .hero .psy { font-size: 13px; line-height: 1.5; color: var(--ink);
+    padding-top: 7px; border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); }
+  .hero .psy .ev { color: var(--ink-faint); font-size: 11.5px; }
+  .group { display: flex; flex-direction: column; gap: 7px; }
+  .group > .glabel { display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink-soft);
+    padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+  .fact { display: grid; grid-template-columns: auto 1fr; gap: 9px; align-items: baseline; }
+  .key { font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+    color: var(--ink-soft); background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1.5px 6px; white-space: nowrap; }
+  .val { font-size: 13.5px; line-height: 1.5; }
+  .val em { color: var(--ink-faint); font-style: normal; font-size: 12.5px; }
+  .up { color: var(--up); font-weight: 700; white-space: nowrap; }
+  .down { color: var(--down); font-weight: 700; white-space: nowrap; }
+  .watch { color: var(--accent); font-weight: 700; }
+  a.link { color: var(--down); text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--down) 40%, transparent); }
+  a.link:hover { border-bottom-color: var(--down); }
+  .geo-line { background: var(--geo-soft); border-left: 3px solid var(--geo);
+    border-radius: 8px; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; }
+  .geo-line .lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    color: var(--geo); text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .chart { background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px 8px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11.5px; color: var(--ink-soft); margin-bottom: 2px; }
+  .chart-head b { font-weight: 700; color: var(--ink); }
+  .chart svg { display: block; width: 100%; height: auto; aspect-ratio: 560 / 170; }
+  .chart-cap { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+  .exp { border-top: 2px solid var(--line-strong); margin-top: 6px; padding-top: 14px;
+    display: flex; flex-direction: column; gap: 4px; }
+  .exp-title { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+  .wsec { padding: 13px 0; border-top: 1px dashed var(--line); }
+  .wsec:first-of-type { border-top: none; }
+  .wt { font-size: 14.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .wsec p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.64; }
+  .wsec p:last-child { margin-bottom: 0; }
+  .term { color: var(--ink-soft); font-size: 13px; }
+  .think { background: var(--accent-soft); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 10px 13px; margin-bottom: 9px; }
+  .think .tl { font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    color: var(--accent); display: block; margin-bottom: 3px; }
+  .think p { margin: 0; font-size: 13.5px; line-height: 1.68; }
+  .cp-head { display: flex; gap: 9px; align-items: baseline; margin-bottom: 8px; }
+  .cp-badge { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .03em;
+    color: var(--accent); background: var(--card); border: 1.5px solid var(--accent);
+    border-radius: 999px; padding: 2.5px 10px; }
+  .cp-act { font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+  .forks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  @media (max-width: 620px) { .forks { grid-template-columns: 1fr; } }
+  .fork { background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px 10px; }
+  .fork-cond { font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1px solid var(--line);
+    display: flex; gap: 6px; align-items: center; }
+  .fork-cond::before { content: "→"; color: var(--accent); font-weight: 800; }
+  .fork-read { font-size: 12.5px; line-height: 1.6; }
+  .cal-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 34px; display: flex; flex-direction: column; gap: 8px; }
+  .cal { display: flex; flex-direction: column; }
+  .cal-day { display: grid; grid-template-columns: 62px 1fr; gap: 10px;
+    padding: 7px 4px; border-top: 1px dashed var(--line); }
+  .cal-day:first-of-type { border-top: none; }
+  .cal-date { font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    color: var(--ink-soft); white-space: nowrap; padding-top: 2px; }
+  .cal-day.today { background: var(--accent-soft); border-radius: 8px; border-top: none; }
+  .cal-day.today .cal-date { color: var(--accent); }
+  .cal-day.past { opacity: .45; }
+  .cal-evs { display: flex; flex-direction: column; gap: 4px; }
+  .cal-ev { font-size: 12.5px; line-height: 1.55; }
+  .cal-ev b { font-weight: 700; }
+  .cal-ev .why { color: var(--ink-faint); font-size: 12px; }
+  .cal-ev.cancelled { text-decoration: line-through; color: var(--ink-faint); }
+  .cal-ev .cancel-tag { color: var(--down); font-weight: 700; text-decoration: none;
+    display: inline-block; margin-left: 4px; font-size: 11px; }
+  .digest { padding: 10px 0 4px; }
+  .digest .dh { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+  .digest .dh a { color: inherit; text-decoration: none;
+    border-bottom: 1px solid var(--line-strong); }
+  .digest p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--ink-soft); }
+  .foot { margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--line-strong);
+    font-size: 11px; color: var(--ink-faint); line-height: 1.5; }
+  .legend { text-align: center; margin-top: 4px; font-size: 12px; color: var(--ink-faint);
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="page-head"><h1>주식 서사 브리핑</h1><p>판단이 아닌 참고용 팩트·해석 — 수치는 코드가, 서사는 AI가 생성합니다</p></div>
+<section class="cal-wrap"><div class="glabel">📅 이번 주 일정</div><div class="cal"><div class="cal-day"><span class="cal-date">화 12/1</span><div class="cal-evs"><div class="cal-ev">🇺🇸 <a class="link" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener noreferrer">미국 10월 구인·이직 조사(JOLTS)</a><span class="why"> — 빈 일자리가 줄면 노동시장이 식는다는 신호 → 금리 인하 기대 변화 → 반도체 같은 성장주 투자심리에 영향을 줄 수 있어요.</span></div></div></div><div class="cal-day"><span class="cal-date">금 12/4</span><div class="cal-evs"><div class="cal-ev">🇺🇸 <a class="link" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener noreferrer">미국 11월 고용보고서</a><span class="why"> — 고용이 강하면 금리 인하 기대가 줄고, 약하면 늘 수 있어요 → 달러·금리 → 반도체 등 성장주와 환율에 영향을 줄 수 있어요.</span></div></div></div></div></section>
+<section class="card"><div class="card-head"><div class="session">🌅 아침 브리핑</div><div class="date">2026-11-30 (월) 08:00 · 장 시작 전</div></div><div class="hero"><div class="txt">간밤 미국 증시가 크게 오르고 반도체지수(SOX)는 4.69% 뛰었어요. 직전 한국장도 코스피가 4.34% 올라 4,915.68에 마쳤지만, 하루 등락 폭이 워낙 커서 오늘 이 흐름이 이어질지가 관건이에요.</div><div class="psy">🌡️ 낙관 속 경계 — S&amp;P500 +1.6%, 나스닥 +2.31%, SOX +4.69%에 원/달러 1,333.04원(-0.78%)으로 호재가 겹쳤어요. 다만 11월 코스피는 하루 3~6%씩 오르내린 날이 잦았어요.</div></div><div class="group"><div class="glabel">🌐 간밤 · 거시</div><div class="fact"><span class="key">간밤 미국</span><span class="val">S&P500 <span class="up">▲1.60%</span> · 나스닥 <span class="up">▲2.31%</span> · 반도체 SOX <span class="up">▲4.69%</span> · 선물 <span class="up">▲1.56%</span></span></div><div class="fact"><span class="key">환율</span><span class="val">원/달러 1,333.0원 <span class="down">▼10.49원</span></span></div></div><div class="group"><div class="glabel">🇰🇷 직전 거래일</div><div class="fact"><span class="key">직전 지수</span><span class="val">코스피 4,915.68 0.00% · 코스닥 708.99 <span class="up">▲8.13%</span> <em>(2026-11-27 종가)</em></span></div><div class="fact"><span class="key">20거래일</span><span class="val">고점 5,859(11/02) · 저점 4,698(11/25) · 고점 대비 <span class="down">▼16.10%</span></span></div><div class="fact"><span class="key">시장 폭</span><span class="val">상승 <span class="up">0</span> : 하락 <span class="down">0</span> · 보합 0</span></div><div class="fact"><span class="key">수급</span><span class="val">코스피 외국인 0억 · 기관 0억 / 개인 0억 <em>(11/30 기준)</em></span></div><div class="fact"><span class="key">업종 지형</span><span class="val">최강 생명과학도구및서비스 <span class="up">▲12.15%</span> · 생물공학 <span class="up">▲11.69%</span> / 최약 다각화된통신서비스 <span class="down">▼2.42%</span> · 백화점과일반상점 <span class="down">▼1.64%</span></span></div></div><div class="group"><div class="glabel">🎯 관심 섹터</div><div class="fact"><span class="key">반도체</span><span class="val">업종 <span class="up">▲5.37%</span> — 대표주 한미반도체 <span class="up">▲8.87%</span> · 주성엔지니어링 <span class="up">▲14.14%</span> · 리노공업 <span class="up">▲11.87%</span> <em>(변동 최대 주성엔지니어링 <span class="up">▲14.14%</span>)</em></span></div><div class="fact"><span class="key">방산</span><span class="val">업종 <span class="up">▲7.11%</span> — 대표주 한화에어로스페이스 0.00% · 한화시스템 0.00% · 한국항공우주 0.00% <em>(변동 최대 한화에어로스페이스 0.00%)</em></span></div><div class="fact"><span class="key">조선</span><span class="val">업종 <span class="up">▲4.93%</span> — 대표주 HD현대중공업 <span class="up">▲4.82%</span> · HD한국조선해양 <span class="up">▲3.59%</span> · 한화오션 <span class="up">▲7.13%</span> <em>(변동 최대 HD현대마린엔진 <span class="up">▲12.56%</span>)</em></span></div></div><div class="exp"><div class="exp-title">🧭 아침 해설</div><div class="wsec"><div class="wt">간밤 미국과 환율: 반도체가 끌어올렸어요</div><p class="term">S&amp;P500은 1.6% 올라 7,297.49, 나스닥은 2.31% 올라 24,129.5에 마쳤어요. 필라델피아 반도체지수(SOX, 미국 대표 반도체 기업을 묶은 지수)는 4.69% 올라 9,186.71이에요. S&amp;P 선물(미리 거래하는 지수 계약)도 1.56% 올라 7,308.25예요. 원/달러 환율은 1,333.04원으로 0.78% 내렸어요. 원화 가치가 올랐다는 뜻이고, 외국인이 한국 주식을 사는 부담이 줄어드는 쪽이에요.</p><div class="think"><span class="tl">💬 내 생각</span><p>SOX가 지수 전체보다 훨씬 많이 오른 점은 국내 반도체·장비주에 우호적인 신호일 수 있어요. 환율 하락도 외국인 수급에 도움이 될 수 있고요. 다만 미국이 오른다고 한국이 항상 따라 오르는 건 아니에요. 어제 한국장이 이미 크게 올라 일부는 반영됐을 수도 있어요.</p></div><div class="cp"><div class="cp-head"><span class="cp-badge">✅ 체크포인트</span><span class="cp-act">개장 직후 반도체와반도체장비 업종 등락률과 외국인 순매수 방향을 확인해요.</span></div><div class="forks"><div class="fork"><div class="fork-cond">반도체 업종이 오르고 외국인이 순매수로 시작하면</div><div class="fork-read">간밤 SOX 상승이 국내에도 이어진다고 읽을 수 있어요.</div></div><div class="fork"><div class="fork-cond">반도체 업종이 약세로 돌아서고 외국인이 순매도하면</div><div class="fork-read">미국 호재가 이미 어제 반영돼 차익 매물이 나온다고 읽을 수 있어요.</div></div></div></div></div><div class="wsec"><div class="wt">직전 한국장: 크게 반등했지만 변동이 커요</div><p class="term">11월 27일 코스피는 4.34% 올라 4,915.68에 마쳤어요. 그 전날은 4,711.21(+0.29%), 그 전전날은 -6.16%였어요. 업종별로는 반도체와반도체장비가 5.37% 올랐고 한미반도체 8.87%(160,800원), 주성엔지니어링 14.14%(156,600원), 리노공업 11.87%(52,300원)가 앞장섰어요. 조선은 4.93% 올랐고 HD현대중공업 4.82%(250,000원), 한화오션 7.13%(44,350원)였어요. 우주항공과국방은 7.11% 올랐는데 대표 종목 3개(한화에어로스페이스 등)의 등락률이 0.0%로 찍혀 있어서 종목 값은 확인이 더 필요해요. 증권주도 키움증권 16.91%, 미래에셋증권 16.87%로 크게 올랐어요.</p><div class="think"><span class="tl">💬 내 생각</span><p>반도체·조선·방산이 함께 오른 걸 보면 특정 종목 이야기보다 시장 전체에 매수세가 몰린 날로 보여요. 하지만 직전 며칠간 크게 내렸다가 되돌린 흐름이라, 반등이 이어질지는 단정하기 어려워요. 오늘 코스피 지수는 장 시작 전이라 0.0%로 표시되고, 수급과 상승·하락 종목 수도 아직 집계 전이에요. 코스닥은 708.99(+8.13%)로 나오는데 변동이 너무 커서 데이터 확인이 필요해요.</p></div><div class="cp"><div class="cp-head"><span class="cp-badge">✅ 체크포인트</span><span class="cp-act">장 초반 코스피가 4,915.68 위에서 버티는지, 오른 종목 수가 내린 종목 수보다 많은지 확인해요.</span></div><div class="forks"><div class="fork"><div class="fork-cond">4,915.68 위를 지키고 오른 종목이 더 많으면</div><div class="fork-read">반등에 힘이 붙고 있다고 읽을 수 있어요.</div></div><div class="fork"><div class="fork-cond">4,915.68 아래로 밀리고 내린 종목이 더 많아지면</div><div class="fork-read">어제 급등 뒤 되돌림이 나오는 중이라고 읽을 수 있어요.</div></div></div></div></div><div class="wsec"><div class="wt">오늘 볼 것: 미국 일정과 관심 섹터</div><p class="term">이번 주 확인된 미국 일정은 12월 1일 밤(미국 동부시간 오전 10시) 구인·이직 조사(JOLTS, 기업의 빈 일자리와 이직 규모)와 12월 4일 11월 고용보고서예요. 한국은행 금통위는 11월 25일이 올해 마지막 금리 결정 회의 일정이어서 이번 주에는 없어요. 한국 수출입 동향 등 다른 일정은 확인하지 못해 넣지 않았어요.</p><div class="think"><span class="tl">💬 내 생각</span><p>고용 지표는 미국 금리 전망을 흔들 수 있어서 반도체 같은 성장주에 영향을 줄 수 있어요. 예를 들어 고용이 예상보다 강하면 금리 인하 기대가 줄어 부담이 될 수 있고, 약하면 반대일 수 있어요. 이번 주 방산은 업종 수치와 종목 수치가 어긋나 있어 개장 후 값을 다시 봐야 해요.</p></div><div class="cp"><div class="cp-head"><span class="cp-badge">✅ 체크포인트</span><span class="cp-act">장중 환율이 1,333.04원 근처를 유지하는지, 방산 대표 종목 가격이 실제로 움직이는지 확인해요.</span></div><div class="forks"><div class="fork"><div class="fork-cond">환율이 1,333.04원 아래를 유지하고 방산·조선이 오르면</div><div class="fork-read">위험 선호가 이어진다고 읽을 수 있어요.</div></div><div class="fork"><div class="fork-cond">환율이 다시 오르고 방산·조선이 내리면</div><div class="fork-read">어제 반등의 힘이 약해진다고 읽을 수 있어요.</div></div></div></div></div></div><div class="foot">⚠️ 방향·사실·해석 정보이며 매수·매도 신호가 아닙니다. 판단과 책임은 본인에게 있습니다.</div></section>
+<div class="legend"><span><b class="up">▲ 빨강</b> = 상승</span><span><b class="down">▼ 파랑</b> = 하락</span><span style="color:var(--accent)"><b>황토</b> = 해석·체크포인트</span><span style="color:var(--geo)"><b>🌍</b> = 정세(해석)</span></div>
+</div>
+</body>
+</html>
